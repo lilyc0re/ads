@@ -1,4 +1,5 @@
-# CERN Ultra-Low Latency Level-1 Anomaly Trigger Pipeline
+#ADS: Anomaly Detection for Space transientss
+Ultra-Low Latency Level-1 Anomaly Trigger Pipeline
 
 [![FPGA Synthesis](https://img.shields.io/badge/HLS-hls4ml-blue.svg)](https://github.com/fastmachinelearning/hls4ml)
 [![Framework](https://img.shields.io/badge/DL-TensorFlow%20%2F%20Keras-orange.svg)](https://tensorflow.org)
@@ -8,7 +9,7 @@ An ultra-low latency, real-time Level-1 (L1) trigger pipeline for detecting tran
 
 ---
 
-## 🌌 System Architecture
+##  System Architecture
 
 The pipeline ingests raw ZTF light curves, aggregates statistical features, scales the input features, processes them through an Autoencoder on an FPGA, and triggers if the reconstruction Mean Squared Error (MSE) exceeds a predefined threshold.
 
@@ -21,7 +22,7 @@ graph TD
     E -->|hls_convert.py| F[hls4ml Compiler]
     F -->|C++ FPGA Firmware| G[FPGA / Level-1 Trigger]
     G -->|Compare Reconstruction MSE| H{Trigger Threshold}
-    H -->|MSE > Threshold| I[🚀 Trigger Alert - Anomaly Detected]
+    H -->|MSE > Threshold| I[ Trigger Alert - Anomaly Detected]
     H -->|MSE <= Threshold| J[Keep Event]
 ```
 
@@ -35,7 +36,7 @@ We extract a 5-dimensional feature representation from ZTF light curves:
 
 ---
 
-## 🛠️ Model Architecture
+##  Model Architecture
 
 The anomaly detector is a **Lightweight Autoencoder** optimized for FPGA deployment:
 
@@ -51,7 +52,7 @@ Total trainable parameters: **151** (604 Bytes).
 
 ---
 
-## ⚡ FPGA Synthesis & Precision Configuration
+##  FPGA Synthesis & Precision Configuration
 
 To achieve sub-microsecond latency, the model is compiled into C++ code using `hls4ml` targeting Xilinx UltraScale+ FPGAs:
 
@@ -63,7 +64,7 @@ To achieve sub-microsecond latency, the model is compiled into C++ code using `h
 
 ---
 
-## 📈 Evaluation & Performance Results
+##  Evaluation & Performance Results
 
 ### Anomaly Reconstruction separation
 Normal stars yield highly accurate reconstructions, leading to low MSE scores. When synthetic transient anomalies are injected (extreme flux fluctuations and sudden magnitude spikes/drops), the Autoencoder cannot reconstruct them accurately, leading to high MSE scores.
@@ -85,7 +86,7 @@ Our evaluation demonstrates excellent classification performance with an Area Un
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Environment Setup
 Create a virtual environment and install the required dependencies:
