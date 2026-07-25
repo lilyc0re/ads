@@ -1,0 +1,24 @@
+# Virtual environments
+cern-env/
+venv/
+env/
+alerce-client/
+# FPGA HLS synthesis artifacts
+hls_output/
+
+# Python caching and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# macOS system files
+.DS_Store
+
+# Saved data and model files generated during run (optional, but keep CSV if we need it)
+# We can track ztf_E_features.csv as a baseline dataset, so we do not ignore data/ztf_E_features.csv.
+# But we can ignore the trained keras model and scaler if needed.
+# However, for a demonstration repository it is common to keep them, or we can just ignore them to keep repo clean.
+# Let's keep the .gitignore simple and specific to what the user requested.
